@@ -5,3 +5,35 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = []
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "pip-audit>=2.10.1",
+    "ruff>=0.16.3",
+]
+
+[tool.ruff]
+line-length = 80
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+  "E", "F", "W",        # pycodestyle/pyflakes
+  "I",                  # import sorting (isort-style)
+  "B",                  # flake8-bugbear
+  "UP",                 # pyupgrade
+  "SIM",                # flake8-simplify
+  "C4",                 # flake8-comprehensions
+  "S",                  # flake8-bandit (lightweight security)
+]
+ignore = [
+  "E501",               # line length handled by formatter policy; adjust as preferred
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]   # allow assert in tests
+
+# Bandit reads config from pyproject.toml only when passed -c pyproject.toml.
+[tool.bandit]
+exclude_dirs = [".venv", "venv", "build", "dist"]
