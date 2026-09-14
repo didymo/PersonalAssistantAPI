@@ -8,3 +8,16 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Environment/secrets — never committed (see .env.example for the placeholder version)
+.env
+.env.*
+!.env.example
+
+# Data / DB dumps / volume mounts — open-source rule is code + schema only, never data
+data/
+*.sql
+volumes/
+
+# Node-based dev tooling (secretlint) — see package.json
+node_modules/

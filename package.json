@@ -1,0 +1,9 @@
+{
+  "name": "personal-assistant-api",
+  "private": true,
+  "description": "Node-based dev tooling only (secretlint) — this is a Python/FastAPI project.",
+  "devDependencies": {
+    "secretlint": "^13.0.4",
+    "@secretlint/secretlint-rule-preset-recommend": "^13.0.4"
+  }
+}
