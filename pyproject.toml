@@ -4,12 +4,18 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "fastapi>=0.169.1",
+    "pydantic-settings>=2.16.4",
+    "uvicorn>=0.58.0",
+]
 
 [dependency-groups]
 dev = [
     "bandit>=1.9.4",
+    "httpx2>=2.18.2",
     "pip-audit>=2.10.1",
+    "pytest>=9.2.0",
     "ruff>=0.16.3",
 ]
 
@@ -36,4 +42,9 @@ ignore = [
 
 # Bandit reads config from pyproject.toml only when passed -c pyproject.toml.
 [tool.bandit]
-exclude_dirs = [".venv", "venv", "build", "dist"]
+# Tests are left out because pytest is built on assert, which bandit flags.
+exclude_dirs = [".venv", "venv", "build", "dist", "node_modules", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
