@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import OperationalError, ProgrammingError
 
-from tests.db.conftest import ROOT
+from tests.conftest import ROOT
 
 OTHER_DATABASES = ["ashley_db", "postgres", "template1"]
 

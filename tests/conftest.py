@@ -22,7 +22,7 @@ IMAGE = (
     "docker.io/library/postgres:16@sha256:"
     "ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a"  # pragma: allowlist secret
 )
-ROOT = Path(__file__).parents[2]
+ROOT = Path(__file__).parents[1]
 
 
 def podman(*args: str) -> str:

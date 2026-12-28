@@ -41,8 +41,8 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101"]   # allow assert in tests
-"tests/db/**" = ["S101", "S603", "S607"]   # runs podman and our own script
+# Tests use assert, and run podman and our own scripts.
+"tests/**" = ["S101", "S603", "S607"]
 
 # Bandit reads config from pyproject.toml only when passed -c pyproject.toml.
 [tool.bandit]

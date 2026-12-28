@@ -30,7 +30,13 @@ the running API (rows only) and `<profile>_migrate` for changing tables.
 
 All three steps are safe to run again.
 
+## Container image
+
+`tools/build-image.sh` builds the image from the current commit and saves it to
+`dist/` with a checksum. The same image runs every profile's API, the
+migrations (`alembic upgrade head`) and the seed step.
+
 ## Tests
 
 `uv run pytest` starts a throwaway PostgreSQL with Podman for the database
-tests, and skips those tests if Podman is not installed.
+and image tests, and skips those if Podman is not installed.

@@ -1,0 +1,10 @@
+# Ignore everything, then allow only what the Containerfile copies.
+*
+!pyproject.toml
+!uv.lock
+!alembic.ini
+!app
+!db/seed_profile.py
+!migrations
+**/__pycache__
+**/.env*
