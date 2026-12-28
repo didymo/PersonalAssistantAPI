@@ -19,6 +19,8 @@ class Settings(BaseSettings):
 
     profile_id: str = Field(pattern=IDENTIFIER_PATTERN)
     db_schema: str = Field(pattern=IDENTIFIER_PATTERN)
+    db_host: str = "postgres"
+    db_port: int = 5432
 
     @model_validator(mode="after")
     def schema_must_match_profile(self) -> Self:

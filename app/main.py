@@ -21,9 +21,7 @@ class Health(BaseModel):
 @router.get("/health")
 def health(request: Request) -> Health:
     settings: Settings = request.app.state.settings
-    return Health(
-        status="ok", profile=settings.profile_id, version=__version__
-    )
+    return Health(status="ok", profile=settings.profile_id, version=__version__)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
